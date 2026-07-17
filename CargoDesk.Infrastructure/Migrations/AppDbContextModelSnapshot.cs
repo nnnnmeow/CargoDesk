@@ -82,7 +82,7 @@ namespace CargoDesk.Infrastructure.Migrations
                     b.Property<DateTime>("ChangedAt")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("CurrentStatus")
+                    b.Property<int>("NewStatus")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Note")
