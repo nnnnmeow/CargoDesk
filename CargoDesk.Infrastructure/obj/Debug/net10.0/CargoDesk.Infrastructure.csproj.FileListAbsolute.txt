@@ -1,0 +1,15 @@
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/bin/Debug/net10.0/CargoDesk.Infrastructure.deps.json
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/bin/Debug/net10.0/CargoDesk.Infrastructure.dll
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/bin/Debug/net10.0/CargoDesk.Infrastructure.pdb
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/bin/Debug/net10.0/CargoDesk.Core.dll
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/bin/Debug/net10.0/CargoDesk.Core.pdb
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.csproj.AssemblyReference.cache
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.AssemblyInfoInputs.cache
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.AssemblyInfo.cs
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.csproj.CoreCompileInputs.cache
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDes.9EC0A6FD.Up2Date
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.dll
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/refint/CargoDesk.Infrastructure.dll
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.pdb
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/ref/CargoDesk.Infrastructure.dll

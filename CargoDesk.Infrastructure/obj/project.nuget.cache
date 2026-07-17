@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "26kAD8ZNMQE=",
+  "success": true,
+  "projectFilePath": "/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/CargoDesk.Infrastructure.csproj",
+  "expectedPackageFiles": [
+    "/home/nnnnm/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.4/microsoft.aspnetcore.app.ref.10.0.4.nupkg.sha512"
+  ],
+  "logs": []
+}
