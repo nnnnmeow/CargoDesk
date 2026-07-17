@@ -1,0 +1,18 @@
+## Build
+bin/
+obj/
+*.user
+*.suo
+
+## Rider / IDE
+.idea/
+*.sln.iml
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## OS
+.DS_Store
+Thumbs.db
