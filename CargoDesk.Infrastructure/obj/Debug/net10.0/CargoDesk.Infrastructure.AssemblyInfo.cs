@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CargoDesk.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13bce524a77b9e6ff9d2ed7a17a6b2aeec670b31")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+22e3837e0e0288e60890938f5abc6258894ed9d3")]
 [assembly: System.Reflection.AssemblyProductAttribute("CargoDesk.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CargoDesk.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
