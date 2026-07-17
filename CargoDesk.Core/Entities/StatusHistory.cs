@@ -4,11 +4,12 @@ namespace CargoDesk.Core.Entities;
 
 public class StatusHistory
 {
-    private int Id;
-    private int ShipmentId;
-    private Shipment Shipment;
-    private ShipmentStatus CurrentStatus;
-    private ShipmentStatus? PreviousStatus;
-    private String? Note;
-    private DateTime ChangedAt;
+    public int Id { get; set; }
+    public int ShipmentId { get; set; }
+    public Shipment Shipment { get; set; } = null!;
+
+    public ShipmentStatus CurrentStatus { get; set; }
+    public ShipmentStatus? PreviousStatus { get; set; }
+    public string? Note { get; set; }
+    public DateTime ChangedAt { get; set; } = DateTime.UtcNow;
 }

@@ -4,13 +4,16 @@ namespace CargoDesk.Core.Entities;
 
 public class Shipment
 {
-    private int Id;
-    private int ClientId;
-    private Client CLient;
-    private string Origin;
-    private string Destination;
-    private String CargoDescription;
-    private ShipmentStatus CurrentStatus;
-    private DateTime CreatedAt;
-    private List<StatusHistory> History;
+    public int Id { get; set; }
+    public int ClientId { get; set; }
+    public Client Client { get; set; } = null!;
+
+    public string Origin { get; set; } = string.Empty;
+    public string Destination { get; set; } = string.Empty;
+    public string CargoDescription { get; set; } = string.Empty;
+
+    public ShipmentStatus CurrentStatus { get; set; } = ShipmentStatus.Created;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public List<StatusHistory> History { get; set; } = [];
 }

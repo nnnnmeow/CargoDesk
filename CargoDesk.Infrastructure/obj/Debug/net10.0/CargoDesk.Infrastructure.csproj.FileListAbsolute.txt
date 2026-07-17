@@ -13,3 +13,6 @@
 /home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/refint/CargoDesk.Infrastructure.dll
 /home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.pdb
 /home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/ref/CargoDesk.Infrastructure.dll
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/bin/Debug/net10.0/CargoDesk.Infrastructure.runtimeconfig.json
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.sourcelink.json
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Infrastructure/obj/Debug/net10.0/CargoDesk.Infrastructure.genruntimeconfig.cache

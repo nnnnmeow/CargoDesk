@@ -2,9 +2,10 @@ namespace CargoDesk.Core.Entities;
 
 public class Client
 {
-    private int Id;
-    private string Name;
-    private string Email;
-    private string? Phone;
-    private List<Shipment> Shipments;
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string? Phone { get; set; }
+
+    public List<Shipment> Shipments { get; set; } = [];
 }

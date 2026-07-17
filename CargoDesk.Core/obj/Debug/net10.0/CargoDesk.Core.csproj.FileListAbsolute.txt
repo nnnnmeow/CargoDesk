@@ -9,3 +9,4 @@
 /home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Core/obj/Debug/net10.0/refint/CargoDesk.Core.dll
 /home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Core/obj/Debug/net10.0/CargoDesk.Core.pdb
 /home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Core/obj/Debug/net10.0/ref/CargoDesk.Core.dll
+/home/nnnnm/RiderProjects/CargoDesk/CargoDesk.Core/obj/Debug/net10.0/CargoDesk.Core.sourcelink.json
