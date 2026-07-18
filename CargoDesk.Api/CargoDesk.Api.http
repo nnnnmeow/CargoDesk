@@ -28,3 +28,21 @@ Content-Type: application/json
 
 ### Check update
 GET http://localhost:5268/api/shipments/1
+
+### ok: Created -> Booked
+PATCH http://localhost:5268/api/shipments/5/status
+Content-Type: application/json
+
+{
+  "status": "Booked",
+  "note": "Carrier assigned"
+}
+
+### bad: Created -> Delivered
+PATCH http://localhost:5268/api/shipments/5/status
+Content-Type: application/json
+
+{
+  "status": "Delivered",
+  "note": "should fail"
+}

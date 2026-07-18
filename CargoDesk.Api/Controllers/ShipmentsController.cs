@@ -1,5 +1,6 @@
 using CargoDesk.Core.Entities;
 using CargoDesk.Core.Enums;
+using CargoDesk.Core.Services;
 using CargoDesk.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -104,6 +105,8 @@ public class ShipmentsController : ControllerBase
             return NotFound("Shipment not found");
         
         var status = shipment.CurrentStatus;
+        
+        if (!ShipmentStatusRules.CanTransition(status, request.Status)) return BadRequest("Invalid status transition");
         
         shipment.CurrentStatus = request.Status;
         shipment.History.Add( new StatusHistory
