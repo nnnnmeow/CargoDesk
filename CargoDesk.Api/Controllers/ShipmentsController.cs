@@ -1,3 +1,5 @@
+using CargoDesk.Core.Entities;
+using CargoDesk.Core.Enums;
 using CargoDesk.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -71,4 +73,68 @@ public class ShipmentsController : ControllerBase
         
         return Ok(shipment);
     }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] CreateShipmentRequest request)
+    {
+        if (!await _db.Clients.AnyAsync(c => c.Id == request.ClientId))
+            return NotFound("Client not found");
+
+        var shipment = new Shipment
+        {
+            ClientId = request.ClientId,
+            Origin = request.Origin,
+            Destination = request.Destination,
+            CargoDescription = request.CargoDescription,
+            CurrentStatus = ShipmentStatus.Created,
+            CreatedAt = DateTime.Now,
+        };
+        _db.Shipments.Add(shipment);
+        
+        await _db.SaveChangesAsync();
+        
+        return CreatedAtAction(nameof(GetId), new { id = shipment.Id }, new { id = shipment.Id });
+    }
+
+    [HttpPatch("{id}/status")]
+    public async Task<IActionResult> UpdateStatus([FromRoute] int id, [FromBody] UpdateStatusRequest request)
+    {
+        var shipment = await _db.Shipments.FindAsync(id);
+        if (shipment is null)
+            return NotFound("Shipment not found");
+        
+        var status = shipment.CurrentStatus;
+        
+        shipment.CurrentStatus = request.Status;
+        shipment.History.Add( new StatusHistory
+        {
+            Shipment = shipment,
+            NewStatus = request.Status,
+            PreviousStatus = status,
+            Note = request.Note,
+            ChangedAt = DateTime.UtcNow
+        });
+        
+        await _db.SaveChangesAsync();
+        
+        return Ok(new
+        {
+            shipment.Id,
+            Status = shipment.CurrentStatus.ToString()
+        });
+    }
+}
+
+public record CreateShipmentRequest
+{
+    public int ClientId { get; set; }
+    public string Origin { get; set; } = string.Empty;
+    public string Destination { get; set; } = string.Empty;
+    public string CargoDescription { get; set; } = string.Empty;
+}
+
+public record UpdateStatusRequest
+{
+    public ShipmentStatus Status { get; set; }
+    public string? Note { get; set; }
 }

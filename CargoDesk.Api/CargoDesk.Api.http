@@ -1,6 +1,30 @@
-@CargoDesk.Api_HostAddress = http://localhost:5268
-
-GET {{CargoDesk.Api_HostAddress}}/weatherforecast/
+### Get all
+GET http://localhost:5268/api/shipments
 Accept: application/json
 
-###
+### Get by id
+GET http://localhost:5268/api/shipments/1
+Accept: application/json
+
+### Create
+POST http://localhost:5268/api/shipments
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "origin": "Gdańsk",
+  "destination": "Berlin",
+  "cargoDescription": "Spare parts"
+}
+
+### Update status
+PATCH http://localhost:5268/api/shipments/1/status
+Content-Type: application/json
+
+{
+  "status": "Delayed",
+  "note": "Traffic jam"
+}
+
+### Check update
+GET http://localhost:5268/api/shipments/1
