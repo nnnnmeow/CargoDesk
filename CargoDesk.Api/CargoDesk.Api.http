@@ -46,3 +46,15 @@ Content-Type: application/json
   "status": "Delivered",
   "note": "should fail"
 }
+
+### Reports: active
+GET http://localhost:5268/api/reports/active
+Accept: application/json
+
+### Reports: delayed
+GET http://localhost:5268/api/reports/delayed
+Accept: application/json
+
+### Reports: summary
+GET http://localhost:5268/api/reports/summary
+Accept: application/json

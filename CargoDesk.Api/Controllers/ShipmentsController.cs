@@ -19,10 +19,29 @@ public class ShipmentsController : ControllerBase
     }
     
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(
+        [FromQuery] ShipmentStatus? status = null,
+        [FromQuery] int? clientId = null,
+        [FromQuery] string? search = null
+        )
     {
-        var shipments = await _db.Shipments
+        var query = _db.Shipments
             .Include(s => s.Client)
+            .AsQueryable();
+        
+        if (status is not null)
+            query = query.Where(s => s.CurrentStatus == status);
+        
+        if (clientId is not null)
+            query = query.Where(s => s.ClientId == clientId);
+        
+        if (!string.IsNullOrWhiteSpace(search))
+            query = query.Where(s =>
+                s.Origin.Contains(search) ||
+                s.Destination.Contains(search) ||
+                s.CargoDescription.Contains(search));
+        
+        var shipments = await query
             .OrderByDescending(s => s.CreatedAt)
             .Select(s => new
             {

@@ -24,6 +24,7 @@ public static class DbSeeder
                         Destination = "Warszawa",
                         CargoDescription = "Furniture",
                         CurrentStatus = ShipmentStatus.InTransit,
+                        CreatedAt = DateTime.UtcNow.AddDays(-5),
                         History =
                         {
                             new StatusHistory
@@ -48,6 +49,7 @@ public static class DbSeeder
                         Destination = "Gdańsk",
                         CargoDescription = "Electronics",
                         CurrentStatus = ShipmentStatus.Delivered,
+                        CreatedAt = DateTime.UtcNow.AddDays(-6),
                         History =
                         {
                             new StatusHistory
@@ -88,6 +90,7 @@ public static class DbSeeder
                         Destination = "Berlin",
                         CargoDescription = "Auto parts",
                         CurrentStatus = ShipmentStatus.Booked,
+                        CreatedAt = DateTime.UtcNow.AddDays(-3),
                         History =
                         {
                             new StatusHistory
@@ -105,6 +108,7 @@ public static class DbSeeder
                         Destination = "Łódź",
                         CargoDescription = "Textiles",
                         CurrentStatus = ShipmentStatus.Delayed,
+                        CreatedAt = DateTime.UtcNow.AddDays(-5),
                         History =
                         {
                             new StatusHistory
@@ -151,6 +155,7 @@ public static class DbSeeder
                         Destination = "Kraków",
                         CargoDescription = "Machinery parts",
                         CurrentStatus = ShipmentStatus.InTransit,
+                        CreatedAt = DateTime.UtcNow.AddDays(-4),
                         History =
                         {
                             new StatusHistory
