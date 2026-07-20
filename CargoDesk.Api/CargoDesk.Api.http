@@ -1,12 +1,12 @@
-### GET all
+### Get all
 GET http://localhost:5268/api/shipments
 Accept: application/json
 
-### GET by id
+### Get by id
 GET http://localhost:5268/api/shipments/1
 Accept: application/json
 
-### POST create
+### Create
 POST http://localhost:5268/api/shipments
 Content-Type: application/json
 
@@ -17,7 +17,7 @@ Content-Type: application/json
   "cargoDescription": "Spare parts"
 }
 
-### PATCH status
+### Update status
 PATCH http://localhost:5268/api/shipments/1/status
 Content-Type: application/json
 
@@ -26,27 +26,10 @@ Content-Type: application/json
   "note": "Traffic jam"
 }
 
-### PATCH check
+### Check update
 GET http://localhost:5268/api/shipments/1
-Accept: application/json
 
-### FILTER: by status
-GET http://localhost:5268/api/shipments?status=InTransit
-Accept: application/json
-
-### FILTER: by client
-GET http://localhost:5268/api/shipments?clientId=1
-Accept: application/json
-
-### FILTER: search
-GET http://localhost:5268/api/shipments?search=Warszawa
-Accept: application/json
-
-### FILTER: combined
-GET http://localhost:5268/api/shipments?status=Delayed&clientId=2
-Accept: application/json
-
-### Created -> Booked (ok)
+### ok: Created -> Booked
 PATCH http://localhost:5268/api/shipments/5/status
 Content-Type: application/json
 
@@ -55,36 +38,14 @@ Content-Type: application/json
   "note": "Carrier assigned"
 }
 
-### Booked -> InTransit (ok)
-PATCH http://localhost:5268/api/shipments/3/status
+### bad: Created -> Delivered
+PATCH http://localhost:5268/api/shipments/5/status
 Content-Type: application/json
 
 {
-  "status": "InTransit",
-  "note": "Left warehouse"
+  "status": "Delivered",
+  "note": "should fail"
 }
-
-### Delivered -> InTransit (bad)
-PATCH http://localhost:5268/api/shipments/2/status
-Content-Type: application/json
-
-{
-  "status": "InTransit",
-  "note": "should fail with 400"
-}
-
-### Delayed -> InTransit (ok)
-PATCH http://localhost:5268/api/shipments/4/status
-Content-Type: application/json
-
-{
-  "status": "InTransit",
-  "note": "Moving again"
-}
-
-### Reports: summary
-GET http://localhost:5268/api/reports/summary
-Accept: application/json
 
 ### Reports: active
 GET http://localhost:5268/api/reports/active
@@ -92,4 +53,8 @@ Accept: application/json
 
 ### Reports: delayed
 GET http://localhost:5268/api/reports/delayed
+Accept: application/json
+
+### Reports: summary
+GET http://localhost:5268/api/reports/summary
 Accept: application/json
