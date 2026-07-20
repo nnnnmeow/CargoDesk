@@ -1,12 +1,12 @@
-### Get all
+### GET all
 GET http://localhost:5268/api/shipments
 Accept: application/json
 
-### Get by id
+### GET by id
 GET http://localhost:5268/api/shipments/1
 Accept: application/json
 
-### Create
+### POST create
 POST http://localhost:5268/api/shipments
 Content-Type: application/json
 
@@ -17,7 +17,7 @@ Content-Type: application/json
   "cargoDescription": "Spare parts"
 }
 
-### Update status
+### PATCH status
 PATCH http://localhost:5268/api/shipments/1/status
 Content-Type: application/json
 
@@ -26,10 +26,27 @@ Content-Type: application/json
   "note": "Traffic jam"
 }
 
-### Check update
+### PATCH check
 GET http://localhost:5268/api/shipments/1
+Accept: application/json
 
-### ok: Created -> Booked
+### FILTER: by status
+GET http://localhost:5268/api/shipments?status=InTransit
+Accept: application/json
+
+### FILTER: by client
+GET http://localhost:5268/api/shipments?clientId=1
+Accept: application/json
+
+### FILTER: search
+GET http://localhost:5268/api/shipments?search=Warszawa
+Accept: application/json
+
+### FILTER: combined
+GET http://localhost:5268/api/shipments?status=Delayed&clientId=2
+Accept: application/json
+
+### Created -> Booked (ok)
 PATCH http://localhost:5268/api/shipments/5/status
 Content-Type: application/json
 
@@ -38,23 +55,41 @@ Content-Type: application/json
   "note": "Carrier assigned"
 }
 
-### bad: Created -> Delivered
-PATCH http://localhost:5268/api/shipments/5/status
+### Booked -> InTransit (ok)
+PATCH http://localhost:5268/api/shipments/3/status
 Content-Type: application/json
 
 {
-  "status": "Delivered",
-  "note": "should fail"
+  "status": "InTransit",
+  "note": "Left warehouse"
 }
 
-### Reports: active
+### Delivered -> InTransit (bad)
+PATCH http://localhost:5268/api/shipments/2/status
+Content-Type: application/json
+
+{
+  "status": "InTransit",
+  "note": "should fail with 400"
+}
+
+### Delayed -> InTransit (ok)
+PATCH http://localhost:5268/api/shipments/4/status
+Content-Type: application/json
+
+{
+  "status": "InTransit",
+  "note": "Moving again"
+}
+
+### REPORTS: summary
+GET http://localhost:5268/api/reports/summary
+Accept: application/json
+
+### REPORTS: active
 GET http://localhost:5268/api/reports/active
 Accept: application/json
 
-### Reports: delayed
+### REPORTS: delayed
 GET http://localhost:5268/api/reports/delayed
-Accept: application/json
-
-### Reports: summary
-GET http://localhost:5268/api/reports/summary
 Accept: application/json
