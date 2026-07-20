@@ -99,7 +99,7 @@ public class ShipmentsController : ControllerBase
     {
         if (!await _db.Clients.AnyAsync(c => c.Id == request.ClientId))
             return NotFound("Client not found");
-
+        
         var shipment = new Shipment
         {
             ClientId = request.ClientId,
